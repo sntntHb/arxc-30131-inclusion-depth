@@ -1,6 +1,10 @@
 # ARXC-30131 — Formal Lean 4.36.0 Reductions, Decidable Classes & Adversarial Trace Verifier for Pattern Language Inclusion Depth
 
 [![Verify Lean 4 Proof & Adversarial Traces](https://github.com/sntntHb/arxc-30131-inclusion-depth/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/arxc-30131-inclusion-depth/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24694333.svg)](https://doi.org/10.5281/zenodo.24694333)
+
+- **Zenodo Archive (`v1.0.0`):** `10.5281/zenodo.24694333` ([https://zenodo.org/records/24694333](https://zenodo.org/records/24694333))
+- **Zenodo Concept DOI (all versions):** `10.5281/zenodo.24694332` ([https://doi.org/10.5281/zenodo.24694332](https://doi.org/10.5281/zenodo.24694332))
 - **Unsolved Science PR:** [`Okidoki9903/unsolved-science#2675`](https://github.com/Okidoki9903/unsolved-science/pull/2675)
 
 Machine-checked **Lean 4.36.0** formalization ([`InclusionDepth.lean`](InclusionDepth.lean)) and deterministic adversarial trace verifier ([`verify_adversarial_traces.py`](verify_adversarial_traces.py)) addressing Wei Luo's open problem on the inclusion depth of non-erasing pattern languages (**ARXC-30131**):
