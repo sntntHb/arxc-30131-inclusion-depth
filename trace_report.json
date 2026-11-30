@@ -1,0 +1,243 @@
+{
+  "problem_id": "ARXC-30131",
+  "lean_file": "InclusionDepth.lean",
+  "all_criteria_passed": true,
+  "criterion_1_dead_end_and_lower_bound": {
+    "passed": true,
+    "dead_end_target": "x0 x0",
+    "dead_end_claimed_depth": 1,
+    "dead_end_witness_depth": 2,
+    "dead_end_steps": [
+      {
+        "q": "x0",
+        "p": "x0 x1",
+        "phi_q": 1,
+        "phi_p": 2,
+        "separating_word": "0",
+        "substitution_q_to_p": {
+          "x0": "x0 x1"
+        }
+      },
+      {
+        "q": "x0 x1",
+        "p": "x0 x0",
+        "phi_q": 2,
+        "phi_p": 3,
+        "separating_word": "10",
+        "substitution_q_to_p": {
+          "x0": "x0",
+          "x1": "x0"
+        }
+      }
+    ],
+    "chains_verified": 6,
+    "verified_chains": [
+      {
+        "target_pattern": "x0 x0",
+        "length": 2,
+        "num_vars": 1,
+        "phi": 3,
+        "verified_chain_length": 2,
+        "chain": [
+          "x0",
+          "x1 x0",
+          "x0 x0"
+        ]
+      },
+      {
+        "target_pattern": "x0 x0 x0",
+        "length": 3,
+        "num_vars": 1,
+        "phi": 5,
+        "verified_chain_length": 4,
+        "chain": [
+          "x0",
+          "x1 x2",
+          "x1 x2 x0",
+          "x1 x0 x0",
+          "x0 x0 x0"
+        ]
+      },
+      {
+        "target_pattern": "x0 x1 x0 x1",
+        "length": 4,
+        "num_vars": 2,
+        "phi": 6,
+        "verified_chain_length": 5,
+        "chain": [
+          "x0",
+          "x2 x3",
+          "x2 x3 x0",
+          "x2 x3 x0 x1",
+          "x2 x1 x0 x1",
+          "x0 x1 x0 x1"
+        ]
+      },
+      {
+        "target_pattern": "0 x0 1 x0",
+        "length": 4,
+        "num_vars": 1,
+        "phi": 7,
+        "verified_chain_length": 6,
+        "chain": [
+          "x0",
+          "x1 x3",
+          "x1 x3 x2",
+          "x1 x3 x2 x0",
+          "x1 x0 x2 x0",
+          "x1 x0 1 x0",
+          "0 x0 1 x0"
+        ]
+      },
+      {
+        "target_pattern": "x0 0 x0 1 x1",
+        "length": 5,
+        "num_vars": 2,
+        "phi": 8,
+        "verified_chain_length": 7,
+        "chain": [
+          "x0",
+          "x4 x2",
+          "x4 x2 x0",
+          "x4 x2 x0 x3",
+          "x4 x2 x0 x3 x1",
+          "x0 x2 x0 x3 x1",
+          "x0 x2 x0 1 x1",
+          "x0 0 x0 1 x1"
+        ]
+      },
+      {
+        "target_pattern": "0 1 0 1",
+        "length": 4,
+        "num_vars": 0,
+        "phi": 8,
+        "verified_chain_length": 7,
+        "chain": [
+          "x0",
+          "x0 x1",
+          "x0 x1 x2",
+          "x0 x1 x2 x3",
+          "x0 x1 x2 1",
+          "x0 x1 0 1",
+          "x0 1 0 1",
+          "0 1 0 1"
+        ]
+      }
+    ]
+  },
+  "criterion_2_binary_non_substitution_inclusions": {
+    "passed": true,
+    "witnesses_verified": 4,
+    "witnesses": [
+      {
+        "name": "lean_witness_len6_square4",
+        "p": "x0 x1 x2 x3 x4 x5",
+        "q": "x0 x1 x1 x2",
+        "phi_q": 5,
+        "phi_p": 6,
+        "min_length_words_exhaustively_verified": 64,
+        "separating_word_in_Lq_minus_Lp": "0000",
+        "pat_subst_exists": false
+      },
+      {
+        "name": "len7_square4",
+        "p": "x0 x1 x2 x3 x4 x5 x6",
+        "q": "x0 x1 x1 x2",
+        "phi_q": 5,
+        "phi_p": 7,
+        "min_length_words_exhaustively_verified": 128,
+        "separating_word_in_Lq_minus_Lp": "0000",
+        "pat_subst_exists": false
+      },
+      {
+        "name": "constant_prefixed_binary_non_subst",
+        "p": "0 x0 x1 x2 x3 x4 x5",
+        "q": "0 x0 x1 x1 x2",
+        "phi_q": 7,
+        "phi_p": 8,
+        "min_length_words_exhaustively_verified": 64,
+        "separating_word_in_Lq_minus_Lp": "00000",
+        "pat_subst_exists": false
+      },
+      {
+        "name": "len8_shifted_square5",
+        "p": "x0 x1 x2 x3 x4 x5 x6 x7",
+        "q": "x0 x1 x2 x2 x3",
+        "phi_q": 6,
+        "phi_p": 8,
+        "min_length_words_exhaustively_verified": 256,
+        "separating_word_in_Lq_minus_Lp": "00000",
+        "pat_subst_exists": false
+      }
+    ]
+  },
+  "criterion_3_exhaustive_small_and_pigeonhole_boundary": {
+    "passed": true,
+    "canonical_binary_patterns_len_le_4": 201,
+    "strict_inclusion_pairs_checked": 2697,
+    "const_monotonicity_violations": 0,
+    "conjecture1_violations": 0,
+    "pigeonhole_boundary_cases_checked": 5,
+    "pigeonhole_boundary_cases": [
+      {
+        "q": "x0 x1 x2 x0",
+        "num_single_occurrence_vars_in_q": 2,
+        "target_word_length": 5,
+        "distinct_binary_words_in_Lq_at_target_len": 16,
+        "required_distinct_words_for_var5_p": 32,
+        "pigeonhole_gap": 16
+      },
+      {
+        "q": "x0 x0 x1 x2",
+        "num_single_occurrence_vars_in_q": 2,
+        "target_word_length": 5,
+        "distinct_binary_words_in_Lq_at_target_len": 16,
+        "required_distinct_words_for_var5_p": 32,
+        "pigeonhole_gap": 16
+      },
+      {
+        "q": "x0 x1 x0 x2",
+        "num_single_occurrence_vars_in_q": 2,
+        "target_word_length": 5,
+        "distinct_binary_words_in_Lq_at_target_len": 24,
+        "required_distinct_words_for_var5_p": 32,
+        "pigeonhole_gap": 8
+      },
+      {
+        "q": "0 x0 x1 x2 x0",
+        "num_single_occurrence_vars_in_q": 2,
+        "target_word_length": 6,
+        "distinct_binary_words_in_Lq_at_target_len": 16,
+        "required_distinct_words_for_var5_p": 32,
+        "pigeonhole_gap": 16
+      },
+      {
+        "q": "x0 1 x1 x0 x2",
+        "num_single_occurrence_vars_in_q": 2,
+        "target_word_length": 6,
+        "distinct_binary_words_in_Lq_at_target_len": 24,
+        "required_distinct_words_for_var5_p": 32,
+        "pigeonhole_gap": 8
+      }
+    ]
+  },
+  "criterion_4_open_boundary_honesty": {
+    "passed": true,
+    "open_boundary_explicitly_marked": true,
+    "proved_classes_count": 11,
+    "proved_classes": [
+      "unconditional_lower_bound (StrictChain p (phi p - 1) for all nonempty p, |Sigma| >= 2)",
+      "question2_iff_conjecture1 (full equivalence for any |Sigma| >= 2)",
+      "dead_end_bug_witness (StrictChain [var 0, var 0] 2 refuting graveyard depth = n - 1)",
+      "conjecture1_of_equal_length (|p| = |q|)",
+      "conjecture1_of_patSubst (p = applyPat h q)",
+      "constCount_le_of_langSub & totalConsts_le_of_langSub (|Sigma| >= 2)",
+      "conjecture1_of_regular (regular/read-once q)",
+      "conjecture1_of_length_ge_two_mul (2|q| <= |p|)",
+      "patSubst_of_large_alphabet & conjecture1_of_large_alphabet",
+      "conjecture1_of_numVars_le_five (#var(p) <= 5, unrestricted length, |Sigma| >= 2)",
+      "non_subst_binary_inclusion (witnessP/witnessQ over Bool)"
+    ],
+    "remaining_open_boundary": "Conjecture 1 (equivalently Question 2) for general non-regular patterns q with #var(p) >= 6 over small alphabets (|Sigma| < #var(p), especially binary) where non-substitution inclusions occur remains open."
+  }
+}

@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Formal Reductions, Unconditional Decidable Classes, and Adversarial Traces\\
+for the Inclusion Depth of Pattern Languages (ARXC-30131)}
+\author{sntntHb}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The inclusion depth $\mathrm{ID}_\Sigma(p)$ of a non-erasing pattern language $L_\Sigma(p)$ measures the length of the longest strict inclusion chain from the universal pattern language $L_\Sigma(x_0)$ down to $L_\Sigma(p)$. Wei Luo (\emph{COLT 2005}, \texttt{arXiv:2605.30389v1}, problem \texttt{ARXC-30131}) introduced the combinatorial potential $\phi(p) = 2|p| - \#\mathrm{var}(p)$ and asked whether $\mathrm{ID}_\Sigma(p) = \phi(p) - 1$ for every non-empty pattern $p$ over $|\Sigma| \ge 2$ (Question~2), conjecturing that $L_\Sigma(p) \subsetneq L_\Sigma(q)$ always implies $\phi(q) < \phi(p)$ (Conjecture~1).
+
+We present a self-contained Lean~4 (\texttt{v4.36.0}) formalization (\texttt{InclusionDepth.lean}, 3,401 lines, zero external imports, zero \texttt{sorry}, 524 declarations using only standard axioms \texttt{[propext, Classical.choice, Quot.sound]}) together with a deterministic adversarial trace verifier (\texttt{verify\_adversarial\_traces.py}). Our machine-checked results establish: (1) an unconditional lower bound $\mathrm{ID}_\Sigma(p) \ge \phi(p) - 1$ for all $p \neq \varepsilon$ over $|\Sigma| \ge 2$; (2) the exact bidirectional equivalence $\mathrm{Question~2} \iff \mathrm{Conjecture~1}$; (3) a formal refutation of a prior dead-end claim via $\mathrm{StrictChain}(x_0 x_0, 2)$; (4) unbounded-length proofs of Conjecture~1 for equal-length pairs, pattern substitutions, constant-count monotonicity and regular $q$, length ratios $2|q| \le |p|$, large alphabets separating $\mathrm{vars}(p)$, and all patterns with $\#\mathrm{var}(p) \le 5$; and (5) a concrete binary non-substitution strict inclusion witness $L_2(x_0 x_1 x_2 x_3 x_4 x_5) \subsetneq L_2(x_0 x_1 x_1 x_2)$. General non-regular $q$ with $\#\mathrm{var}(p) \ge 6$ over small alphabets remains open.
+\end{abstract}
+
+\section{Preliminaries and Luo's Equivalence}
+
+Let $\Sigma$ be an alphabet with distinct symbols $a_0 \neq a_1$. A non-empty pattern $p \in (\Sigma \cup X)^+$ generates $L_\Sigma(p) = \{\sigma(p) : \sigma : X \to \Sigma^+\}$. Let $\#\mathrm{var}(p)$ denote the number of distinct variables occurring in $p$, and define $\phi(p) = 2|p| - \#\mathrm{var}(p)$.
+
+\begin{theorem}[Unconditional Lower Bound (\texttt{unconditional\_lower\_bound})]
+For every alphabet $\alpha$ with distinct $a_0 \neq a_1$ and every non-empty pattern $p$, there exists a strict inclusion chain $L_\alpha(x_0) \supsetneq \dots \supsetneq L_\alpha(p)$ of length $\phi(p) - 1$.
+\end{theorem}
+
+Combining the bottom-up chain construction (replacing constants by fresh variables, unlinking repeated variables, and shrinking distinct-variable patterns) with induction on strict chains yields the exact equivalence:
+
+\begin{theorem}[Equivalence (\texttt{question2\_iff\_conjecture1})]
+For every type $\alpha$ with $a_0 \neq a_1$, $\mathrm{Question2}(\alpha) \iff \mathrm{Conjecture1}(\alpha)$.
+\end{theorem}
+
+\section{Dead-End Graveyard Refutation}
+
+A prior dead-end script (\texttt{jakeybakeypants-audit-arxc-30131.py}) reported that every constant-free pattern of length $n$ has inclusion depth $n - 1$ because its chain generator only shortened distinct-variable patterns and omitted variable-unlinking refinements. Already at $n = 2$, $\mathrm{StrictChain}(x_0 x_0, 2)$ holds via $x_0 \supsetneq x_0 x_1 \supsetneq x_0 x_0$ (\texttt{dead\_end\_bug\_witness}), showing $\mathrm{ID}_2(x_0 x_0) \ge 2 > n - 1 = 1$.
+
+\section{Unbounded-Length Decidable Classes for Conjecture 1}
+
+Over arbitrary $|\alpha| \ge 2$ and unrestricted pattern lengths $|p|, |q|$, \texttt{InclusionDepth.lean} proves Conjecture~1 across all of the following structural regimes:
+\begin{enumerate}
+  \item \textbf{Equal length (\texttt{conjecture1\_of\_equal\_length}):} $|p| = |q|$ implies $\#\mathrm{var}(p) < \#\mathrm{var}(q)$ and $\phi(q) < \phi(p)$.
+  \item \textbf{Pattern substitutions (\texttt{conjecture1\_of\_patSubst}):} $p = h(q)$ for non-erasing $h$ implies $\phi(q) < \phi(p)$.
+  \item \textbf{Constant monotonicity \& regular $q$ (\texttt{constCount\_le\_of\_langSub}, \texttt{conjecture1\_of\_regular}):} $L_\alpha(p) \subseteq L_\alpha(q)$ forces $\mathrm{constCount}_c(q) \le \mathrm{constCount}_c(p)$ for all $c \in \alpha$, which directly implies $\phi(q) < \phi(p)$ whenever $q$ is regular (read-once).
+  \item \textbf{Length doubling (\texttt{conjecture1\_of\_length\_ge\_two\_mul}):} $2|q| \le |p|$ with $L_\alpha(p) \subsetneq L_\alpha(q)$ implies $\#\mathrm{var}(q) \ge 1$ and $\phi(q) < \phi(p)$.
+  \item \textbf{Large alphabets (\texttt{patSubst\_of\_large\_alphabet}, \texttt{conjecture1\_of\_large\_alphabet}):} Whenever enough terminals avoid all constants in $p$ and $q$, language inclusion forces a pattern substitution $p = h(q)$.
+  \item \textbf{Bounded variable count $\#\mathrm{var}(p) \le 5$ (\texttt{conjecture1\_of\_numVars\_le\_five}):} Uses unit substitutions of $p$ over $\{a_0, a_1\}$ and single-occurrence expansion bounds on $q$, resolving the critical boundary case $\#\mathrm{var}(p) = 5, \#\mathrm{var}(q) = 3, |p|-|q| = 1$ via common collision on the uniform word obtained by mapping all variables to $a_0$.
+\end{enumerate}
+
+\section{Binary Non-Substitution Witness and Open Boundary}
+
+Over $\Sigma = \mathrm{Bool}$, \texttt{non\_subst\_binary\_inclusion} proves that $p = x_0 x_1 x_2 x_3 x_4 x_5$ and $q = x_0 x_1 x_1 x_2$ satisfy $L_2(p) \subsetneq L_2(q)$ (because every binary word of length $4$ contains a non-empty square $bb$, witnessed by \texttt{bool\_four\_has\_square}), while no non-erasing pattern substitution $h(q) = p$ exists; nevertheless $\phi(q) = 5 < 6 = \phi(p)$.
+
+In \texttt{verify\_adversarial\_traces.py}, we additionally check $6$ explicit $\phi(p)-1$ chains, $4$ binary non-substitution witnesses, $2{,}697$ strict inclusion pairs across all $201$ canonical binary patterns of length $\le 4$ ($0$ violations), and $5$ pigeonhole boundary templates at $\#\mathrm{var}(p) = 5$. Conjecture~1 (and Question~2) for general non-regular patterns $q$ with $\#\mathrm{var}(p) \ge 6$ over small alphabets ($|\Sigma| < \#\mathrm{var}(p)$) remains open.
+
+\end{document}
