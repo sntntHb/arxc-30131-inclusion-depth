@@ -224,7 +224,7 @@
   "criterion_4_open_boundary_honesty": {
     "passed": true,
     "open_boundary_explicitly_marked": true,
-    "proved_classes_count": 11,
+    "proved_classes_count": 17,
     "proved_classes": [
       "unconditional_lower_bound (StrictChain p (phi p - 1) for all nonempty p, |Sigma| >= 2)",
       "question2_iff_conjecture1 (full equivalence for any |Sigma| >= 2)",
@@ -236,8 +236,43 @@
       "conjecture1_of_length_ge_two_mul (2|q| <= |p|)",
       "patSubst_of_large_alphabet & conjecture1_of_large_alphabet",
       "conjecture1_of_numVars_le_five (#var(p) <= 5, unrestricted length, |Sigma| >= 2)",
-      "non_subst_binary_inclusion (witnessP/witnessQ over Bool)"
+      "non_subst_binary_inclusion (witnessP/witnessQ over Bool)",
+      "boolWords_card_le_qCompBound (weighted-composition binary image upper bound)",
+      "conjecture1_of_singleVars_le_two_diff_one (#singleVars(q) <= 2 at d = 1, unbounded #var(p))",
+      "conjecture1_of_numVars_q_le_three (#var(q) <= 3, unbounded #var(p) and |p|, |Sigma| >= 2)",
+      "conjecture1_of_numVars_p_le_seven_diff_ge_two (#var(p) <= 7 at |p| - |q| >= 2, |Sigma| >= 2)",
+      "conjecture1_of_diff_ge_four_numVars_q (4 * #var(q) <= |p| - |q|, unbounded #var(p) and #var(q))",
+      "conjecture1_of_all_distinct_p_diff_one (constant-free all-distinct p at |p| - |q| = 1, |Sigma| >= 2)"
     ],
-    "remaining_open_boundary": "Conjecture 1 (equivalently Question 2) for general non-regular patterns q with #var(p) >= 6 over small alphabets (|Sigma| < #var(p), especially binary) where non-substitution inclusions occur remains open."
+    "remaining_open_boundary": "Conjecture 1 (equivalently Question 2) for general non-regular patterns q with #var(q) >= 4 and 1 <= |p| - |q| < 4 * #var(q) over small alphabets (|Sigma| < #var(p), excluding #singleVars(q) <= 2 at d = 1 and constant-free all-distinct p at d = 1) remains open."
+  },
+  "criterion_5_extended_frontier_bounds": {
+    "passed": true,
+    "numvars_q_le_3_pairs_checked": 71,
+    "tight_exact_values": {
+      "Q(3,2)": 112,
+      "threshold(3,2)": 128,
+      "Q(3,3)": 320,
+      "threshold(3,3)": 512
+    },
+    "linear_4k_le_d_pairs_checked": 192,
+    "all_distinct_d1_separations_verified": 3,
+    "all_distinct_d1_cases": [
+      {
+        "p": "x0 x1 x2 x3 x4 x5",
+        "q": "x0 x0 x1 x2 x3",
+        "witness_in_Lp_minus_Lq": "100000"
+      },
+      {
+        "p": "x0 x1 x2 x3 x4 x5",
+        "q": "x0 x1 x0 x2 x3",
+        "witness_in_Lp_minus_Lq": "100000"
+      },
+      {
+        "p": "x0 x1 x2 x3 x4 x5 x6",
+        "q": "x0 x1 x2 x0 x3 x4",
+        "witness_in_Lp_minus_Lq": "1000000"
+      }
+    ]
   }
 }

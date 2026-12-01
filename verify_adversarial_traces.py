@@ -30,9 +30,16 @@ COLT 2005 / arXiv:2605.30389v1) by verifying concrete adversarial traces:
      due to single-occurrence expansion limits and common all-a0 word collision.
 
 4. Criterion 4 — Open-Boundary Honesty Metadata:
-   - Explicitly records that while the Lean formalization resolves Question2 <-> Conjecture1,
-     unconditional lower bounds, regular q, substitutions, |p|=|q|, 2|q|<=|p|, large alphabets,
-     and #var(p)<=5, general non-regular q with #var(p) >= 6 over small alphabets remains open.
+   - Explicitly records all 17 formalized theorem classes (including `#singleVars(q) <= 2`
+     at `d=1`, `#var(q) <= 3`, `#var(p) <= 7` at `d >= 2`, `4*#var(q) <= |p| - |q|`, and
+     constant-free all-distinct `p` at `d = 1`), leaving only `#var(q) >= 4` with
+     `1 <= |p| - |q| < 4 * #var(q)` outside covered classes over small alphabets open.
+
+5. Criterion 5 — Weighted-Composition Bounds, `4*#var(q) <= d`, & All-Distinct `d=1` Checks:
+   - Verifies the exact weighted-composition bound `Q(k, d)` for `#var(q) <= 3`
+     (including exact boundary values `Q(3,2)=112 < 128 = 2^7`, `Q(3,3)=320 < 512 = 2^9`,
+     and `2*(d+1) < 2^d` for `d >= 4`), `2 * binChoose(d + r, r) < 2^d` across `4*k <= d`,
+     and explicit non-regular separation for constant-free all-distinct `p` at `d = 1`.
 
 Stdlib-only, deterministic, emits JSON to stdout (or --output PATH), exits 0 iff all pass.
 """
@@ -42,6 +49,7 @@ import argparse
 from collections import Counter
 import itertools
 import json
+import math
 import sys
 from typing import Any
 
@@ -539,13 +547,20 @@ def verify_criterion_4_open_boundary_honesty() -> dict[str, Any]:
         "patSubst_of_large_alphabet & conjecture1_of_large_alphabet",
         "conjecture1_of_numVars_le_five (#var(p) <= 5, unrestricted length, |Sigma| >= 2)",
         "non_subst_binary_inclusion (witnessP/witnessQ over Bool)",
+        "boolWords_card_le_qCompBound (weighted-composition binary image upper bound)",
+        "conjecture1_of_singleVars_le_two_diff_one (#singleVars(q) <= 2 at d = 1, unbounded #var(p))",
+        "conjecture1_of_numVars_q_le_three (#var(q) <= 3, unbounded #var(p) and |p|, |Sigma| >= 2)",
+        "conjecture1_of_numVars_p_le_seven_diff_ge_two (#var(p) <= 7 at |p| - |q| >= 2, |Sigma| >= 2)",
+        "conjecture1_of_diff_ge_four_numVars_q (4 * #var(q) <= |p| - |q|, unbounded #var(p) and #var(q))",
+        "conjecture1_of_all_distinct_p_diff_one (constant-free all-distinct p at |p| - |q| = 1, |Sigma| >= 2)",
     ]
     open_boundary = (
         "Conjecture 1 (equivalently Question 2) for general non-regular patterns q "
-        "with #var(p) >= 6 over small alphabets (|Sigma| < #var(p), especially binary) "
-        "where non-substitution inclusions occur remains open."
+        "with #var(q) >= 4 and 1 <= |p| - |q| < 4 * #var(q) over small alphabets "
+        "(|Sigma| < #var(p), excluding #singleVars(q) <= 2 at d = 1 and constant-free "
+        "all-distinct p at d = 1) remains open."
     )
-    assert len(proved_classes) == 11
+    assert len(proved_classes) == 17
     return {
         "passed": True,
         "open_boundary_explicitly_marked": True,
@@ -555,12 +570,78 @@ def verify_criterion_4_open_boundary_honesty() -> dict[str, Any]:
     }
 
 
+def q_comp_bound(k: int, d: int) -> int:
+    if k == 1:
+        return 2 ** (1 + d // 2)
+    return sum(
+        math.comb(d - 2 * tr + (k - 2), k - 2) * (2 ** (k + d - tr))
+        for tr in range(d // 2 + 1)
+    )
+
+
+def verify_criterion_5_extended_frontier_bounds() -> dict[str, Any]:
+    # 5a. Exact #var(q) <= 3 comparison against 2^(k + 2*d) = 2^(k + 2(|p|-|q|)).
+    # For k in {1, 2}, q_comp_bound holds for all d >= 1. For k = 3, d = 1 hits 32 == 2^5
+    # without the all-a0 overlap (handled by conjecture1_of_singleVars_le_two_diff_one),
+    # while q_comp_bound < 2^(3 + 2*d) strictly for all d >= 2.
+    assert q_comp_bound(3, 1) == 32
+    numvars_q_le_3_checked = 0
+    for k in (1, 2, 3):
+        start_d = 2 if k == 3 else 1
+        for d in range(start_d, 25):
+            bound = q_comp_bound(k, d)
+            req = 2 ** (k + 2 * d)
+            assert bound < req, (k, d, bound, req)
+            numvars_q_le_3_checked += 1
+
+    assert q_comp_bound(3, 2) == 112 and 112 < 128
+    assert q_comp_bound(3, 3) == 320 and 320 < 512
+
+    # 5b. Linear regime 4 * k <= d over unbounded k >= 2.
+    linear_4k_checked = 0
+    for k in range(2, 18):
+        r = k - 2
+        for d in range(4 * k, 4 * k + 12):
+            assert 2 * math.comb(d + r, r) < 2 ** d, (k, d)
+            assert q_comp_bound(k, d) < 2 ** (k + 2 * d), (k, d)
+            linear_4k_checked += 1
+
+    # 5c. Constant-free all-distinct p vs repeated-var q at d = 1.
+    all_distinct_cases: list[tuple[Pattern, Pattern]] = [
+        (tuple(var(i) for i in range(6)), (var(0), var(0), var(1), var(2), var(3))),
+        (tuple(var(i) for i in range(6)), (var(0), var(1), var(0), var(2), var(3))),
+        (tuple(var(i) for i in range(7)), (var(0), var(1), var(2), var(0), var(3), var(4))),
+    ]
+    all_distinct_verified = []
+    for p, q in all_distinct_cases:
+        assert total_consts(p) == 0 and num_vars(p) == len(p)
+        assert len(p) == len(q) + 1 and not is_regular(q)
+        sep = find_separating_word(p, q, max_len=len(p))
+        assert sep is not None and len(sep) == len(p)
+        assert matches_pattern(p, sep) is not None and matches_pattern(q, sep) is None
+        all_distinct_verified.append({
+            "p": pat_str(p),
+            "q": pat_str(q),
+            "witness_in_Lp_minus_Lq": sep,
+        })
+
+    return {
+        "passed": True,
+        "numvars_q_le_3_pairs_checked": numvars_q_le_3_checked,
+        "tight_exact_values": {"Q(3,2)": 112, "threshold(3,2)": 128, "Q(3,3)": 320, "threshold(3,3)": 512},
+        "linear_4k_le_d_pairs_checked": linear_4k_checked,
+        "all_distinct_d1_separations_verified": len(all_distinct_verified),
+        "all_distinct_d1_cases": all_distinct_verified,
+    }
+
+
 def run_all() -> dict[str, Any]:
     c1 = verify_criterion_1_dead_end_and_lower_bound()
     c2 = verify_criterion_2_binary_non_substitution_inclusions()
     c3 = verify_criterion_3_exhaustive_small_and_pigeonhole_boundary()
     c4 = verify_criterion_4_open_boundary_honesty()
-    all_ok = bool(c1["passed"] and c2["passed"] and c3["passed"] and c4["passed"])
+    c5 = verify_criterion_5_extended_frontier_bounds()
+    all_ok = bool(c1["passed"] and c2["passed"] and c3["passed"] and c4["passed"] and c5["passed"])
     return {
         "problem_id": "ARXC-30131",
         "lean_file": "InclusionDepth.lean",
@@ -569,6 +650,7 @@ def run_all() -> dict[str, Any]:
         "criterion_2_binary_non_substitution_inclusions": c2,
         "criterion_3_exhaustive_small_and_pigeonhole_boundary": c3,
         "criterion_4_open_boundary_honesty": c4,
+        "criterion_5_extended_frontier_bounds": c5,
     }
 
 

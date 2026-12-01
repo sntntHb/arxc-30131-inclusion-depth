@@ -15,7 +15,7 @@ Machine-checked **Lean 4.36.0** formalization ([`InclusionDepth.lean`](Inclusion
 
 ## Summary of Formalized Results
 
-All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero external imports, zero `sorry`, audited across **524 declarations** using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), establishing the exact combinatorial measure $\phi(p) = 2|p| - \#\mathrm{var}(p)$ across all alphabets $|\Sigma| \ge 2$:
+All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero external imports, zero `sorry`, audited across **354 non-internal declarations** using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), establishing the exact combinatorial measure $\phi(p) = 2|p| - \#\mathrm{var}(p)$ across all alphabets $|\Sigma| \ge 2$:
 
 1. **Unconditional Lower Bound (`unconditional_lower_bound`):**
    - Every non-empty pattern $p$ over any alphabet with $|\Sigma| \ge 2$ (`a₀ ≠ a₁`) admits a strict inclusion chain `StrictChain p (phi p - 1)` from the universal pattern $x_0$ down to $p$.
@@ -31,10 +31,14 @@ All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero ex
    - `conjecture1_of_length_ge_two_mul`: $2|q| \le |p| \land L_\alpha(p) \subsetneq L_\alpha(q) \implies \phi(q) < \phi(p)$.
    - `patSubst_of_large_alphabet` & `conjecture1_of_large_alphabet`: whenever enough fresh terminals exist to isolate $\mathrm{vars}(p)$, $L_\alpha(p) \subseteq L_\alpha(q)$ forces a non-erasing pattern substitution $p = h(q)$ and hence $\phi(q) < \phi(p)$.
    - `conjecture1_of_numVars_le_five`: for **every** pattern pair over $|\Sigma| \ge 2$ with $\#\mathrm{var}(p) \le 5$ (including the tight $\#\mathrm{var}(p)=5, \#\mathrm{var}(q)=3, |p|-|q|=1$ pigeonhole case via common all-$a_0$ word collision), $L_\alpha(p) \subsetneq L_\alpha(q) \implies \phi(q) < \phi(p)$.
+   - `conjecture1_of_singleVars_le_two_diff_one`: for **all** $\#\mathrm{var}(p), \#\mathrm{var}(q)$ when $|p| = |q| + 1$ and $\#\mathrm{singleVars}(q) \le 2$, $L_\alpha(p) \subsetneq L_\alpha(q) \implies \phi(q) < \phi(p)$.
+   - `boolWords_card_le_qCompBound` & `conjecture1_of_numVars_q_le_three`: weighted-composition binary image upper bound yielding **unrestricted** $|p|, |q|, \#\mathrm{var}(p)$ proof whenever $\#\mathrm{var}(q) \le 3$, and `conjecture1_of_numVars_p_le_seven_diff_ge_two` ($\#\mathrm{var}(p) \le 7$ at $|p| - |q| \ge 2$).
+   - `conjecture1_of_diff_ge_four_numVars_q`: linear length-difference regime $4 \cdot \#\mathrm{var}(q) \le |p| - |q|$ for **unbounded** $\#\mathrm{var}(p)$ and $\#\mathrm{var}(q)$.
+   - `conjecture1_of_all_distinct_p_diff_one`: whenever $p$ is constant-free with all-distinct variables ($\#\mathrm{var}(p) = |p|$) and $|p| = |q| + 1$, $L_\alpha(p) \subsetneq L_\alpha(q) \implies \phi(q) < \phi(p)$ for all $|\Sigma| \ge 2$.
 5. **Concrete Binary Non-Substitution Witness (`non_subst_binary_inclusion`):**
    - Over `Bool`, proves $L(x_0 x_1 x_2 x_3 x_4 x_5) \subsetneq L(x_0 x_1 x_1 x_2)$ has **no** non-erasing pattern substitution $h(q) = p$ (via pigeonhole square presence in `Bool⁴`), yet satisfies $\phi(q) = 5 < 6 = \phi(p)$.
 
-> **Honest Open-Boundary Note:** Conjecture 1 (equivalently Question 2) for general non-regular patterns $q$ with $\#\mathrm{var}(p) \ge 6$ over small alphabets ($|\Sigma| < \#\mathrm{var}(p)$, especially binary), where non-substitution inclusions occur, remains open.
+> **Honest Open-Boundary Note:** Conjecture 1 (equivalently Question 2) for general non-regular patterns $q$ with $\#\mathrm{var}(q) \ge 4$ and $1 \le |p| - |q| < 4 \cdot \#\mathrm{var}(q)$ over small alphabets ($|\Sigma| < \#\mathrm{var}(p)$, excluding $\#\mathrm{singleVars}(q) \le 2$ at $d=1$ and constant-free all-distinct $p$ at $d=1$) remains open.
 
 ---
 
@@ -50,8 +54,8 @@ python3 verify_adversarial_traces.py
 
 ## Files
 
-- [`InclusionDepth.lean`](InclusionDepth.lean) — Self-contained Lean 4.36.0 formalization (3,401 lines, 524 declarations, zero imports, standard axioms only)
-- [`verify_adversarial_traces.py`](verify_adversarial_traces.py) — Deterministic verifier covering dead-end refutation chains, 4 binary non-substitution witnesses, 201 canonical binary patterns (2,697 strict inclusion pairs up to length 4), and 5 pigeonhole boundary templates
+- [`InclusionDepth.lean`](InclusionDepth.lean) — Self-contained Lean 4.36.0 formalization (5,017 lines, 354 non-internal declarations, zero imports, standard axioms only)
+- [`verify_adversarial_traces.py`](verify_adversarial_traces.py) — Deterministic verifier covering 5 criteria: dead-end refutation chains, 4 binary non-substitution witnesses, 201 canonical binary patterns, 5 pigeonhole boundary templates, `#var(q)<=3` & `4*#var(q)<=d` composition bounds, and all-distinct `d=1` checks
 - [`trace_report.json`](trace_report.json) — Deterministic output of `verify_adversarial_traces.py`
 - [`paper/ARXC30131_InclusionDepth.md`](paper/ARXC30131_InclusionDepth.md) — Technical report & Lean theorem index
 - [`paper/inclusion_depth.tex`](paper/inclusion_depth.tex) — Standalone LaTeX manuscript
