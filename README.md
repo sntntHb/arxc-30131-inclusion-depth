@@ -1,8 +1,9 @@
 # ARXC-30131 — Formal Lean 4.36.0 Reductions, Decidable Classes & Adversarial Trace Verifier for Pattern Language Inclusion Depth
 
 [![Verify Lean 4 Proof & Adversarial Traces](https://github.com/sntntHb/arxc-30131-inclusion-depth/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/arxc-30131-inclusion-depth/actions/workflows/verify.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24715862.svg)](https://doi.org/10.5281/zenodo.24715862)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24740920.svg)](https://doi.org/10.5281/zenodo.24740920)
 
+- **Zenodo Archive (`v4.0.0`):** `10.5281/zenodo.24740920` ([https://zenodo.org/records/24740920](https://zenodo.org/records/24740920))
 - **Zenodo Archive (`v3.0.0`):** `10.5281/zenodo.24715862` ([https://zenodo.org/records/24715862](https://zenodo.org/records/24715862))
 - **Zenodo Archive (`v2.0.0`):** `10.5281/zenodo.24712740` ([https://zenodo.org/records/24712740](https://zenodo.org/records/24712740))
 - **Zenodo Archive (`v1.0.0`):** `10.5281/zenodo.24694333` ([https://zenodo.org/records/24694333](https://zenodo.org/records/24694333))

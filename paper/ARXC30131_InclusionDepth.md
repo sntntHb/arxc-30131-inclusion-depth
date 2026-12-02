@@ -1,5 +1,7 @@
 # Reductions, Decidable Classes, and Adversarial Traces for the Inclusion Depth of Pattern Languages (ARXC-30131)
 
+> Archival release `v4.0.0`: DOI [`10.5281/zenodo.24740920`](https://doi.org/10.5281/zenodo.24740920) (Concept DOI: [`10.5281/zenodo.24694332`](https://doi.org/10.5281/zenodo.24694332))
+
 ## 1. Problem Formulation
 
 For a finite or infinite terminal alphabet $\Sigma$ with $|\Sigma| \ge 2$ and a countable set of variables $X = \{x_0, x_1, \dots\}$, a non-empty **pattern** $p \in (\Sigma \cup X)^+$ defines a **non-erasing pattern language** $L_\Sigma(p)$ consisting of all ground words $\sigma(p)$ obtained by substituting a non-empty string $\sigma(x) \in \Sigma^+$ for each variable $x \in \mathrm{vars}(p)$.
