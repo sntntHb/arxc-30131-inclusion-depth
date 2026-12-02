@@ -17,7 +17,7 @@ Machine-checked **Lean 4.36.0** formalization ([`InclusionDepth.lean`](Inclusion
 
 ## Summary of Formalized Results
 
-All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero external imports, zero `sorry`, audited across **445 non-internal declarations** (`1,355` total environment entries) using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), establishing the exact combinatorial measure $\phi(p) = 2|p| - \#\mathrm{var}(p)$ across all alphabets $|\Sigma| \ge 2$:
+All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, `10,763` lines, zero external imports, zero `sorry`, checked by standalone `leanchecker`, and audited across **579 non-internal declarations** (`1,922` total environment entries) using only standard axioms `propext`, `Classical.choice`, `Quot.sound`), establishing the exact combinatorial measure $\phi(p) = 2|p| - \#\mathrm{var}(p)$ across all alphabets $|\Sigma| \ge 2$:
 
 1. **Unconditional Lower Bound (`unconditional_lower_bound`):**
    - Every non-empty pattern $p$ over any alphabet with $|\Sigma| \ge 2$ (`a₀ ≠ a₁`) admits a strict inclusion chain `StrictChain p (phi p - 1)` from the universal pattern $x_0$ down to $p$.
@@ -44,10 +44,16 @@ All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero ex
      - `conjecture1_of_singleVars_le_alpha_diff_one`: general alphabet `d = 1` pigeonhole theorem for `#singleVars(q) ≤ |Σ|`.
      - `conjecture1_of_numVars_q_le_four_of_alpha_ge_three` & `conjecture1_of_diff_ge_two_numVars_q_of_alpha_ge_three`: complete `#var(q) ≤ 4` and `2 · #var(q) ≤ |p| - |q|` regimes over any $|\Sigma| \ge 3$.
      - `conjecture1_of_numVars_q_le_five_of_alpha_ge_four` & `conjecture1_of_diff_ge_numVars_q_of_alpha_ge_four`: complete `#var(q) ≤ 5` and `#var(q) ≤ |p| - |q|` (`|p| - |q| ≥ 2`) regimes over any $|\Sigma| \ge 4$.
+   - **`v4.0.0` Block-Compression, Negative Binomial Two-Block & Constant-Free 2-Coloring Extensions (`Sections 18–20`, T1–T8b):**
+     - `alphaWords_card_le_twoBlockBound` & `conjecture1_of_singleBlocks_le_alpha_diff_one` (**T1**): exact maximal single-var block compression forcing `#singleBlockHeads(q) ≤ |Σ|` at $|p| - |q| = 1$.
+     - Binary (`|\Sigma| \ge 2`) two-block / Negative Binomial bounds: `conjecture1_of_no_singleVars_repVars_le_diff` (**T2**, `singleVars q = []`, `#var(q) ≤ |p|-|q|`), `conjecture1_of_singleBlocks_le_one_repVars_le_diff` (**T3a**, `#singleBlockHeads ≤ 1 ∧ #repVars ≤ |p|-|q|`), `conjecture1_of_singleBlocks_le_one_repVars_le_five` (**T3b**, `#singleBlockHeads ≤ 1 ∧ #repVars ≤ 5` for all `(p, q)`), `conjecture1_of_singleBlocks_le_two_one_repVar` (**T4**, `#singleBlockHeads ≤ 2 ∧ #repVars ≤ 1` for all `(p, q)`), and `conjecture1_of_diff_ge_four_blocks_two_repVars` (**T5**, $4(b - 1) + 2r \le |p| - |q|$ for $2 \le |p| - |q|$).
+     - Ternary (`|\Sigma| \ge 3`) two-block bounds: `conjecture1_of_diff_ge_two_blocks_add_repVars_of_alpha_ge_three` (**T6a**, $2(b - 1) + r \le |p| - |q|$) and `conjecture1_of_singleBlocks_le_three_repVars_le_eight_of_alpha_ge_three` (**T6b**, $b \le 3 \land r \le 8$ for all `(p, q)`).
+     - Quaternary (`|\Sigma| \ge 4`) two-block bounds: `conjecture1_of_two_blocks_add_repVars_le_two_diff_of_alpha_ge_four` (**T7a**, $2(b - 1) + r \le 2(|p| - |q|)$), `conjecture1_of_singleBlocks_le_four_repVars_le_23_of_alpha_ge_four` (**T7b**, $b \le 4 \land r \le 23$ for all `(p, q)`), and `conjecture1_of_blocks_add_repVars_le_six_diff_ge_two_of_alpha_ge_four` (**T7c**, $b + r \le 6$ for $2 \le |p| - |q|$).
+     - Constant-free `q` structural 2-coloring (`totalConsts q = 0`, arbitrary $|\Sigma| \ge 2$): `conjecture1_of_one_repVar_constFree_diff_one` (**T8**, `#repVars(q) = 1` at $|p| = |q| + 1$ with unbounded `#var(p)` and `#singleVars(q)`) and `conjecture1_of_blocks_add_repVars_le_six_constFree_of_alpha_ge_four` (**T8b**, over $|\Sigma| \ge 4$, $b + r \le 6$ unconditionally for all `(p, q)`).
 5. **Concrete Binary Non-Substitution Witness (`non_subst_binary_inclusion`):**
    - Over `Bool`, proves $L(x_0 x_1 x_2 x_3 x_4 x_5) \subsetneq L(x_0 x_1 x_1 x_2)$ has **no** non-erasing pattern substitution $h(q) = p$ (via pigeonhole square presence in `Bool⁴`), yet satisfies $\phi(q) = 5 < 6 = \phi(p)$.
 
-> **Honest Open-Boundary Note (`v3.0.0`):** Conjecture 1 (equivalently Question 2) for general non-regular patterns $q$ over small alphabets ($|\Sigma| < \#\mathrm{var}(p)$) outside the `v3.0.0` covered regimes remains open: (i) binary $|\Sigma|=2$ with `#singleVars(q) = 0` and `#var(q) ≥ 8`, `#singleVars(q) = 1` and `#var(q) ≥ 7`, `#singleVars(q) ∈ {1, 2}` and `#var(q) > |p| - |q|`, or `#singleVars(q) ≥ 3` and $2 \le |p| - |q| < 4 \cdot \#\mathrm{var}(q)$; (ii) ternary $|\Sigma|=3$ with `#var(q) ≥ 5` and $1 \le |p| - |q| < 2 \cdot \#\mathrm{var}(q)$; and (iii) $|\Sigma| \ge 4$ with `#var(q) ≥ 6` and $1 \le |p| - |q| < \#\mathrm{var}(q)$ (plus `#singleVars(q) > |Σ|` at $|p|-|q|=1$).
+> **Honest Open-Boundary Note (`v4.0.0`):** Conjecture 1 (equivalently Question 2) for general non-regular patterns $q$ over small alphabets ($|\Sigma| < \#\mathrm{var}(p)$) outside the `v4.0.0` covered regimes remains open: (i) binary $|\Sigma|=2$ with `#singleBlockHeads(q) = 1` and `#repVars(q) ≥ 6` (`#repVars(q) > |p|-|q|`), `#singleBlockHeads(q) = 2` and `#repVars(q) ≥ 2`, or `#singleBlockHeads(q) ≥ 3` and `#repVars(q) ≥ 1` when $4(b-1)+2r > |p|-|q|$ (outside `d=1` under `T1`/`T8`); (ii) ternary $|\Sigma|=3$ with `#singleBlockHeads(q) ≥ 4` or `#repVars(q) ≥ 9` when $2(b-1)+r > |p|-|q|$ (outside `T1`/`T8` at `d=1`); and (iii) $|\Sigma| \ge 4$ outside `b ≤ 4 ∧ r ≤ 23`, `b + r ≤ 6 ∧ d ≥ 2`, `b + r ≤ 6 ∧ totalConsts q = 0`, $2(b-1)+r \le 2d$, and `d = 1 ∧ (b ≤ |Σ| ∨ (r = 1 ∧ totalConsts q = 0))`.
 
 ---
 
@@ -63,8 +69,8 @@ python3 verify_adversarial_traces.py
 
 ## Files
 
-- [`InclusionDepth.lean`](InclusionDepth.lean) — Self-contained Lean 4.36.0 formalization (7,345 lines, 445 non-internal declarations, zero imports, standard axioms only)
-- [`verify_adversarial_traces.py`](verify_adversarial_traces.py) — Deterministic verifier covering 5 criteria across 25 proved classes: dead-end refutation chains, 4 binary non-substitution witnesses, 201 canonical binary patterns, 5 pigeonhole boundary templates, weighted-composition & `v3.0.0` frontier bounds (824 numerical checks), and all-distinct `d=1` checks
+- [`InclusionDepth.lean`](InclusionDepth.lean) — Self-contained Lean 4.36.0 formalization (10,763 lines, 579 non-internal declarations / 1,922 env entries, `leanchecker` clean, zero imports, standard axioms only)
+- [`verify_adversarial_traces.py`](verify_adversarial_traces.py) — Deterministic verifier covering 5 criteria across 39 proved classes: dead-end refutation chains, 4 binary non-substitution witnesses, 201 canonical binary patterns, 5 pigeonhole boundary templates, weighted-composition & `v3.0.0` (`824` checks) + `v4.0.0` (`1,611` checks) block/two-block/2-coloring bounds, and all-distinct `d=1` checks
 - [`trace_report.json`](trace_report.json) — Deterministic output of `verify_adversarial_traces.py`
 - [`paper/ARXC30131_InclusionDepth.md`](paper/ARXC30131_InclusionDepth.md) — Technical report & Lean theorem index
 - [`paper/inclusion_depth.tex`](paper/inclusion_depth.tex) — Standalone LaTeX manuscript

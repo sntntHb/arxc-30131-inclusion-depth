@@ -4,8 +4,8 @@ title: "Formal Lean 4.36.0 Reductions, Decidable Classes & Adversarial Trace Ver
 type: software
 authors:
   - alias: "sntntHb"
-version: "3.0.0"
-date-released: "2026-12-01"
+version: "4.0.0"
+date-released: "2026-12-02"
 repository-code: "https://github.com/sntntHb/arxc-30131-inclusion-depth"
 doi: "10.5281/zenodo.24715862"
 license: "MIT"
